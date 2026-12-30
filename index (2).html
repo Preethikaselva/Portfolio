@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S. Preethika Selvakumar | Digital Publishing Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #07140f;
+      --bg-surface: #0e241b;
+      --card-glass: rgba(20, 48, 36, 0.45);
+      --accent-gold: #d4af37;
+      --accent-sage: #7fb096;
+      --text-main: #f4f1ea;
+      --text-muted: #a6b8ad;
+      --border-light: rgba(212, 175, 55, 0.22);
+      --transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Ambient Canvas Background */
+    #natureCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Ambient Gradient Orbs */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(110px);
+      z-index: -2;
+      opacity: 0.35;
+      animation: floatOrb 16s infinite alternate ease-in-out;
+    }
+    .orb-1 {
+      width: 450px;
+      height: 450px;
+      background: #1b5e43;
+      top: -10%;
+      left: -5%;
+    }
+    .orb-2 {
+      width: 400px;
+      height: 400px;
+      background: #5c4d1f;
+      bottom: 5%;
+      right: -5%;
+      animation-delay: -6s;
+    }
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(60px, 40px) scale(1.12); }
+    }
+
+    /* Navbar */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 1.2rem 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(7, 20, 15, 0.72);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      z-index: 100;
+    }
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--accent-gold);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      position: relative;
+      transition: var(--transition);
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 1.5px;
+      bottom: -4px;
+      left: 0;
+      background: var(--accent-gold);
+      transition: var(--transition);
+    }
+    .nav-links a:hover {
+      color: var(--accent-gold);
+    }
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      padding: 8rem 8% 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3rem;
+    }
+    .hero-content {
+      max-width: 680px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 1rem;
+      border-radius: 50px;
+      background: rgba(127, 176, 150, 0.12);
+      border: 1px solid rgba(127, 176, 150, 0.35);
+      color: var(--accent-sage);
+      font-size: 0.82rem;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .badge span.dot {
+      width: 7px;
+      height: 7px;
+      background: var(--accent-gold);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.4); }
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 5.5vw, 4.6rem);
+      line-height: 1.1;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .hero h1 span {
+      color: var(--accent-gold);
+      font-style: italic;
+    }
+    .typing-line {
+      font-size: 1.2rem;
+      color: var(--accent-sage);
+      min-height: 2rem;
+      margin-bottom: 1.4rem;
+      font-weight: 500;
+    }
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 2.2rem;
+      max-width: 590px;
+    }
+    .cta-group {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 0.9rem 2rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #d4af37, #b38f22);
+      color: #07140f;
+      border: none;
+      box-shadow: 0 10px 28px rgba(212, 175, 55, 0.25);
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 34px rgba(212, 175, 55, 0.38);
+    }
+    .btn-outline {
+      border: 1px solid var(--border-light);
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+      transform: translateY(-3px);
+    }
+
+    /* Visual Card in Hero */
+    .hero-card {
+      position: relative;
+      width: 340px;
+      padding: 2.4rem 2rem;
+      background: var(--card-glass);
+      border: 1px solid var(--border-light);
+      border-radius: 20px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45);
+      animation: floatCard 6s ease-in-out infinite;
+    }
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-14px); }
+    }
+    .hero-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      color: var(--accent-gold);
+      margin-bottom: 1rem;
+    }
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .stat-row:last-child { border-bottom: none; }
+    .stat-label { color: var(--text-muted); font-size: 0.9rem; }
+    .stat-val { color: var(--text-main); font-weight: 600; font-size: 0.95rem; }
+
+    /* Sections */
+    section {
+      padding: 6rem 8%;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    .section-tag {
+      color: var(--accent-gold);
+      font-size: 0.82rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      margin-top: 0.5rem;
+    }
+
+    /* Expertise Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    .glass-card {
+      background: var(--card-glass);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 2.2rem;
+      backdrop-filter: blur(12px);
+      transition: var(--transition);
+    }
+    .glass-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--border-light);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+    .card-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+    .glass-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      margin-bottom: 0.8rem;
+      color: var(--accent-gold);
+    }
+    .glass-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Projects */
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .project-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 20px;
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--accent-gold);
+      margin-bottom: 1rem;
+      width: fit-content;
+    }
+    .project-meta {
+      margin-top: 1.4rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.85rem;
+      color: var(--accent-sage);
+    }
+
+    /* Contact */
+    .contact-box {
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 3.5rem 2.5rem;
+      background: var(--card-glass);
+      border: 1px solid var(--border-light);
+      border-radius: 22px;
+      backdrop-filter: blur(16px);
+    }
+    .contact-box p {
+      color: var(--text-muted);
+      margin: 1rem 0 2rem;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 8%;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 7rem;
+      }
+      .cta-group { justify-content: center; }
+      .nav-links { display: none; }
+      .hero-card { width: 100%; max-width: 360px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <canvas id="natureCanvas"></canvas>
+
+  <nav>
+    <a href="#" class="logo">Preethika.</a>
+    <ul class="nav-links">
+      <li><a href="#expertise">Expertise</a></li>
+      <li><a href="#projects">Work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-content reveal active">
+      <div class="badge"><span class="dot"></span> Open to Strategic Collaborations</div>
+      <h1>S. Preethika <span>Selvakumar</span></h1>
+      <div class="typing-line" id="typingText"></div>
+      <p>
+        Publishing Coordinator with an MBA in Technology Management, blending academic publishing precision, digital marketing strategy, and e-commerce growth across platforms like Amazon Seller Central.
+      </p>
+      <div class="cta-group">
+        <a href="#projects" class="btn btn-primary">Explore My Work</a>
+        <a href="#contact" class="btn btn-outline">Get in Touch</a>
+      </div>
+    </div>
+
+    <div class="hero-card reveal active">
+      <h3>Profile Snapshot</h3>
+      <div class="stat-row">
+        <span class="stat-label">Role</span>
+        <span class="stat-val">Publishing Coordinator</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Education</span>
+        <span class="stat-val">MBA (Tech Management)</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Core Focus</span>
+        <span class="stat-val">Publishing & Growth</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Location</span>
+        <span class="stat-val">Chennai, India</span>
+      </div>
+    </div>
+  </header>
+
+  <section id="expertise">
+    <div class="section-header reveal">
+      <span class="section-tag">Core Capabilities</span>
+      <h2 class="section-title">What I Bring to the Table</h2>
+    </div>
+    <div class="grid-3">
+      <div class="glass-card reveal">
+        <span class="card-icon">📚</span>
+        <h3>Academic Publishing</h3>
+        <p>End-to-end coordination of higher-education textbooks, author-pay models, manuscript intake workflows, and metadata standards for institutional reach.</p>
+      </div>
+      <div class="glass-card reveal">
+        <span class="card-icon">📈</span>
+        <h3>Digital Marketing & Strategy</h3>
+        <p>Strategic content planning, promotional campaigns, brand positioning, and conversion-focused web wireframing for digital platforms.</p>
+      </div>
+      <div class="glass-card reveal">
+        <span class="card-icon">🛒</span>
+        <h3>Amazon Seller Central</h3>
+        <p>Catalog optimization, listing strategy, pricing architecture, and retail performance tracking tailored for book and digital product sales.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section-header reveal">
+      <span class="section-tag">Selected Highlights</span>
+      <h2 class="section-title">Featured Projects</h2>
+    </div>
+    <div class="grid-3">
+      <div class="glass-card project-card reveal">
+        <div>
+          <span class="project-tag">Platform Strategy</span>
+          <h3>VNI Academic Author-Pay Portal</h3>
+          <p>Structured the wireframe architecture, Silver/Gold/Platinum publishing tiers, cost estimation model, and manuscript submission flow for Vijay Nicole Imprints.</p>
+        </div>
+        <div class="project-meta">Academic Publishing • UI Wireframing</div>
+      </div>
+
+      <div class="glass-card project-card reveal">
+        <div>
+          <span class="project-tag">Digital Product</span>
+          <h3>The 90-Day Life Reset Planner</h3>
+          <p>Conceived and architected a comprehensive digital productivity planner designed for commercial distribution, blending habit systems with clean editorial design.</p>
+        </div>
+        <div class="project-meta">Product Design • Content Strategy</div>
+      </div>
+
+      <div class="glass-card project-card reveal">
+        <div>
+          <span class="project-tag">Operations & Data</span>
+          <h3>Institutional Visit & Data Auditing</h3>
+          <p>Built structured Excel validation workflows to audit sales representative field reports, standardize university records, and map regional outreach.</p>
+        </div>
+        <div class="project-meta">Excel Automation • Analytics</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact-box reveal">
+      <span class="section-tag">Connect</span>
+      <h2 class="section-title">Let's Build Something Meaningful</h2>
+      <p>Interested in academic publishing collaborations, digital marketing strategy, or content consulting? Feel free to reach out directly.</p>
+      <a href="mailto:preethika@example.com" class="btn btn-primary">Send an Email</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 S. Preethika Selvakumar. Crafted with organic precision.</p>
+  </footer>
+
+  <script>
+    // Typing Animation
+    const phrases = [
+      "Publishing Coordinator | MBA (Tech Management)",
+      "Digital Marketing & Content Strategist",
+      "Amazon Seller Central Specialist",
+      "Building Seamless Academic Workflows"
+    ];
+    let pIdx = 0, cIdx = 0, isDeleting = false;
+    const typingEl = document.getElementById("typingText");
+
+    function typeLoop() {
+      const current = phrases[pIdx];
+      typingEl.textContent = current.substring(0, cIdx);
+      if (!isDeleting && cIdx < current.length) {
+        cIdx++;
+        setTimeout(typeLoop, 55);
+      } else if (isDeleting && cIdx > 0) {
+        cIdx--;
+        setTimeout(typeLoop, 30);
+      } else {
+        isDeleting = !isDeleting;
+        if (!isDeleting) pIdx = (pIdx + 1) % phrases.length;
+        setTimeout(typeLoop, isDeleting ? 1600 : 400);
+      }
+    }
+    typeLoop();
+
+    // Scroll Reveal Observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("active");
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    // Floating Golden Pollen / Organic Particles Canvas
+    const canvas = document.getElementById("natureCanvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    class Particle {
+      constructor() {
+        this.reset();
+      }
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2.2 + 0.6;
+        this.speedX = (Math.random() - 0.5) * 0.35;
+        this.speedY = -(Math.random() * 0.4 + 0.15);
+        this.alpha = Math.random() * 0.55 + 0.15;
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.y < -10 || this.x < -10 || this.x > canvas.width + 10) {
+          this.reset();
+          this.y = canvas.height + 10;
+        }
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(212, 175, 55, ${this.alpha})`;
+        ctx.fill();
+      }
+    }
+
+    for (let i = 0; i < 65; i++) particles.push(new Particle());
+
+    function animateCanvas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => { p.update(); p.draw(); });
+      requestAnimationFrame(animateCanvas);
+    }
+    animateCanvas();
+  </script>
+</body>
+</html>
